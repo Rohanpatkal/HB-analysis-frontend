@@ -1,0 +1,342 @@
+/* ContributionCalendar — calendar grid with status-colored cells */
+
+/* ── CSS custom properties for status colors ── */
+:root {
+  --clr-today: #60a5fa;
+  --clr-green: #10b981;
+  --clr-amber: #f59e0b;
+  --clr-red:   #ef4444;
+  --clr-slate: #cbd5e1;
+}
+
+/* ── Card ── */
+.card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07);
+  border: 1px solid #edf2f7;
+  padding: 16px;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 32px;
+  }
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 640px) {
+  .header {
+    margin-bottom: 32px;
+  }
+}
+
+.navBtn {
+  padding: 8px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.navBtn:hover {
+  background: #f1f5f9;
+}
+
+.monthTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  color: #0f172a;
+}
+
+@media (min-width: 640px) {
+  .monthTitle {
+    font-size: 1.875rem;
+  }
+}
+
+/* ── Weekday headers ── */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+@media (min-width: 640px) {
+  .weekdays {
+    font-size: 12px;
+  }
+}
+
+/* ── Day grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    gap: 10px;
+  }
+}
+
+/* ── Cell base ── */
+.cell {
+  position: relative;
+  display: flex;
+  min-height: 60px;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 6px;
+  text-align: left;
+  transition: all 0.2s ease;
+  cursor: default;
+  background: transparent;
+}
+
+@media (min-width: 640px) {
+  .cell {
+    min-height: 94px;
+    border-radius: 16px;
+    padding: 10px;
+  }
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* ── Status variants ── */
+.green {
+  background: #a7f3d0;
+  border-color: #6ee7b7;
+}
+.green:hover { border-color: #34d399; }
+
+.yellow {
+  background: #fde68a;
+  border-color: #fbbf24;
+}
+.yellow:hover { border-color: #f59e0b; }
+
+.red {
+  background: #fecaca;
+  border-color: #f87171;
+}
+.red:hover { border-color: #ef4444; }
+
+.future {
+  background: #f8fafc;
+  border-color: #f1f5f9;
+  cursor: default;
+}
+
+.empty {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+.empty:hover { border-color: #94a3b8; }
+
+/* ── Today ring ── */
+.today {
+  /* styling handled via todayRing */
+}
+
+.todayRing {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px #60a5fa, 0 0 0 4px rgba(96, 165, 250, 0.25);
+  animation: todayPulse 2s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .todayRing {
+    border-radius: 16px;
+  }
+}
+
+/* ── Day number row ── */
+.dayRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dayNum {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: #1e293b;
+}
+
+@media (min-width: 640px) {
+  .dayNum {
+    font-size: 16px;
+  }
+}
+
+.todayNum {
+  color: #2563eb;
+}
+
+/* ── Status dot ── */
+.dot {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.green .dot  { background: #047857; }
+.yellow .dot { background: #92400e; }
+.red .dot    { background: #991b1b; }
+.empty .dot  { background: #64748b; }
+
+.todayDot {
+  background: #60a5fa;
+  animation: todayPulse 2s ease-in-out infinite;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+/* ── Count chips ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .chip {
+    font-size: 11px;
+  }
+}
+
+.countChip {
+  /* inherits status bg color */
+}
+
+.green .countChip  { background: #6ee7b7; color: #064e3b; }
+.yellow .countChip { background: #fcd34d; color: #78350f; }
+.red .countChip    { background: #fca5a5; color: #7f1d1d; }
+.empty .countChip  { background: #cbd5e1; color: #334155; }
+
+.hbChip {
+  background: #ffffff;
+  color: #475569;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* ── Legend ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 20px;
+}
+
+@media (min-width: 640px) {
+  .legend {
+    gap: 24px;
+    margin-top: 32px;
+  }
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legendDot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legendRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #60a5fa, 0 0 0 4px rgba(96, 165, 250, 0.25);
+  animation: todayPulse 2s ease-in-out infinite;
+}
+
+.legendText {
+  font-size: 12px;
+  color: #475569;
+}
+
+@media (min-width: 640px) {
+  .legendText {
+    font-size: 14px;
+  }
+}
+
+.legendMeta {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.legendMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── Animations ── */
+@keyframes todayPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}

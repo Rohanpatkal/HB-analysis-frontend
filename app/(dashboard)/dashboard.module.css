@@ -1,0 +1,23 @@
+/* Dashboard page layout */
+
+.analyticsLayout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.stickyCol {
+  position: sticky;
+  top: 80px;
+}
+
+@media (max-width: 992px) {
+  .analyticsLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .stickyCol {
+    position: static;
+  }
+}
